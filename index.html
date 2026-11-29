@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
         body {
-            background-color: lavender;
+            background-color: lightpink;
         }
         
         h1 {
@@ -25,7 +25,7 @@
             padding: 12px; 
             border-radius: 15px; 
             display: block;
-            margin: 5px auto;
+            margin: 2px auto;
         }
         
         button:active{
@@ -54,72 +54,117 @@
             white-space: pre-line;
         }
         .heart {
-            position: fixed;
-            bottom: 0;
-            font-size: 25px;
-            animation: floatUp 3s linear forwards;}
+        position: fixed;
+        bottom: 0;
+        font-size: 25px;
+        animation: floatUp 10s linear forwards;
+        will-change: transform;
+        }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(0)rotate(0deg);
-                opacity: 1;
-            }
+        0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+        }
 
         100% {
-        transform: translateY(-100vh) rotate(360deg);
-        opacity: 0;
-          }
+        transform: translate3d(0, -150vh, 0) rotate(360deg);
+        opacity: 1;
+        }
         }
         .highlight {
             color: deeppink;
             font-weight: bold;
         }
+
         .miniHeart {
             position: fixed;
             font-size: 15px;
-            animation: miniExplosion 1s forwards;
+            left: var(--startX);
+            top: var(--startY);
+            animation: miniExplosion 1s ease-out forwards;
+            pointer-events: none;
         }
+
+        @keyframes miniExplosion {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+                ) scale(0.3);
+                opacity: 0;
+                }
+            }
+            .hidden {
+                display: none;
+            }
+            #mainHeart {
+                display: none;
+                text-align: center;
+                font-size: 60px;
+                margin: 20px auto;
+                transition: transform 0.2s ease;
+            }
     </style>
     
 </head>
 
 <body>
     <div class="greetingCard">
-        <h1>A Little Message For You 💗</h1>
-        <p>Heyyy! Before we begin...</p>    
-        <input type="text" placeholder="Enter your name" id="visitorName">
+        <div id="introduction">
+            <h1>A Little Message For You 💗</h1>
+            <p>Heyyy! Before we begin...</p>    
+            <input type="text" placeholder="Enter your name" id="visitorName">
+        </div>
         <button id="continueButton">Continue💗</button>
         <p id="greetingMessage">
         </p>
+        <div id="mainHeart" onclick="growHeart()" style="margin-top: 0px;">💓
+            </div>
+        
     </div>
     
     
+    
     <script>
+        let hasStarted = false;
         let continueButton = document.getElementById("continueButton");
         let inputElement = document.getElementById("visitorName");
+        continueButton.addEventListener("click", handleButton);
         
-        continueButton.addEventListener("click", greet);
-        
+        let tapCount = 0;
         function greet(){
+            
             let visitorName = inputElement.value.trim();
             
             if(!visitorName){
                 alert("Please enter your name🥹🥹🥹");
                 return
             }
-            createHeart()
-            let message = document.getElementById("greetingMessage");
-            message.textContent = `Hello ${visitorName}! 🥰💗
+            hasStarted = true;
+            let mainHeart = document.getElementById("mainHeart");
 
-Good day! I hope you're doing well and having a wonderful day. I just want to take a little moment to remind you that you are appreciated, loved, and important. Never forget that you deserve happiness, kindness, and all the beautiful things life has to offer.
+            mainHeart.style.display = "block";
+            let button = document.getElementById("continueButton");
+            button.textContent = "Tap🤍";
+            let introduction = document.getElementById("introduction");
+            introduction.classList.add("hidden")
+            
+            let message = document.getElementById("greetingMessage");
+            message.textContent = `Hello ${visitorName}! 🥰💗Good day! I hope you're doing well and having a wonderful day. I just want to take a little moment to remind you that you are appreciated, loved, and important. Never forget that you deserve happiness, kindness, and all the beautiful things life has to offer.
 
 Whatever you're going through right now, I hope you always find the strength to keep moving forward. Don't be too hard on yourself, take a rest whenever you need it, and remember to appreciate even the smallest moments of happiness.
 
 Always take care of yourself, stay safe, and don't forget to smile! I hope life treats you kindly and brings you countless reasons to be happy.
 
-Sending you lots of love, positive energy, and virtual hugs! Mwuah! 😚💗
+Sending you lots of love, positive energy, and virtual hugs! Mwuah! 😚
 Have a wonderful day! ^_^
-(try spamming the continue button)`;
+`;
             message.classList.add("highlight");
             message.style.opacity = "1";
             
@@ -129,8 +174,8 @@ Have a wonderful day! ^_^
         const heart = document.createElement("div");
 
         heart.classList.add("heart");
-        heart.innerHTML = "💗";
-        
+        heart.innerHTML = "❤️";
+        heart.addEventListener("click", explodeHeart);
 
         heart.style.left = Math.random() * 100 + "vw";
 
@@ -138,11 +183,96 @@ Have a wonderful day! ^_^
 
         setTimeout(() => {
         heart.remove();
-        }, 3000);
+        }, 10000);
         }
-        
-        
+        function explodeHeart(event) {
+            const heart = event.currentTarget
+            const position = heart.getBoundingClientRect();
+            const centerX = position.left + position.width / 2;
+            const centerY = position.top + position.height / 2;
+            
+            
+            for (let i= 0; i< 5; i++){
+                const miniHeart = document.createElement("div");
+                miniHeart.classList.add("miniHeart");
+                miniHeart.innerHTML = "💗";
+                const angle = (i / 5) * Math.PI * 2;
+                const x = Math.cos(angle) * 80;
+                const y = Math.sin(angle) * 80;
+                miniHeart.style.left = centerX + "px";
+                miniHeart.style.top = centerY + "px";
+            
+            
+            
+            miniHeart.style.setProperty("--x", x + "px");
+            miniHeart.style.setProperty("--y", y + "px");
+            document.body.appendChild(miniHeart);
+            setTimeout(() => {
+                miniHeart.remove();
+                }, 1000);
+            }
+            heart.remove()
+        }
+        function explodeMainHeart() {
+            const mainHeart = document.getElementById("mainHeart");
+            const position = mainHeart.getBoundingClientRect();
+            const centerX = position.left + position.width / 2;
+            const centerY = position.top + position.height / 2;
+
+            for (let i = 0; i < 10; i++) {
+            const miniHeart = document.createElement("div");
+
+            miniHeart.classList.add("miniHeart");
+            miniHeart.textContent = "💗";
+
+            const angle = (i / 10) * Math.PI * 2;
+
+            const x = Math.cos(angle) * 100;
+            const y = Math.sin(angle) * 100;
+
+            miniHeart.style.left = centerX + "px";
+            miniHeart.style.top = centerY + "px";
+
+            miniHeart.style.setProperty("--x", x + "px");
+            miniHeart.style.setProperty("--y", y + "px");
+
+            document.body.appendChild(miniHeart);
+
+            setTimeout(() => {
+            miniHeart.remove();
+            }, 1000);
+            
+            }
+
+            mainHeart.style.transform = "scale(1)";
+            tapCount = 0;
+            mainHeart.style.visibility = "hidden";
+
+            setTimeout(() => {
+             mainHeart.style.visibility = "visible";
+            }, 1000);   
+        }
+        function handleButton() {
+        if (!hasStarted) {
+        greet();
+        return;
+        }
+        createHeart();
+        }
+        function growHeart() {
+        createHeart()
+        tapCount++;
+        let mainHeart = document.getElementById("mainHeart");
+
+        let size = 1 + (tapCount * 0.2);
+
+        mainHeart.style.transform = `scale(${size})`;
+
+        if (tapCount >= 5) {
+        explodeMainHeart();
+        }
+        }
     </script>
 </body>
 
-  </html>
+            </html>
