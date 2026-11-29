@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Little Message For You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: lavender;
+        }
+        
+        h1 {
+            color: deeppink;
+            text-align: center;
+        }
+        
+        p {
+            text-align: center;
+            color: purple;
+        }
+        
+        button{
+            background-color: deeppink;
+            transition: 0.3s;
+            color: white; 
+            padding: 12px; 
+            border-radius: 15px; 
+            display: block;
+            margin: 5px auto;
+        }
+        
+        button:active{
+            background-color: purple;
+            transform: scale(0.9);
+        }
+        .greetingCard{
+            background-color: white ;
+            width: 90%;
+            max-width: 350px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 10px gray;
+            margin: auto;
+            box-sizing: border-box;
+        }
+        input{
+            padding: 12px; 
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        #greetingMessage{
+            opacity: 0;
+            transition: opacity 1s;
+            white-space: pre-line;
+        }
+        .heart {
+            position: fixed;
+            bottom: 0;
+            font-size: 25px;
+            animation: floatUp 3s linear forwards;}
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0)rotate(0deg);
+                opacity: 1;
+            }
+
+        100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+          }
+        }
+        .highlight {
+            color: deeppink;
+            font-weight: bold;
+        }
+        .miniHeart {
+            position: fixed;
+            font-size: 15px;
+            animation: miniExplosion 1s forwards;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <div class="greetingCard">
+        <h1>A Little Message For You 💗</h1>
+        <p>Heyyy! Before we begin...</p>    
+        <input type="text" placeholder="Enter your name" id="visitorName">
+        <button id="continueButton">Continue💗</button>
+        <p id="greetingMessage">
+        </p>
+    </div>
+    
+    
+    <script>
+        let continueButton = document.getElementById("continueButton");
+        let inputElement = document.getElementById("visitorName");
+        
+        continueButton.addEventListener("click", greet);
+        
+        function greet(){
+            let visitorName = inputElement.value.trim();
+            
+            if(!visitorName){
+                alert("Please enter your name🥹🥹🥹");
+                return
+            }
+            createHeart()
+            let message = document.getElementById("greetingMessage");
+            message.textContent = `Hello ${visitorName}! 🥰💗
+
+Good day! I hope you're doing well and having a wonderful day. I just want to take a little moment to remind you that you are appreciated, loved, and important. Never forget that you deserve happiness, kindness, and all the beautiful things life has to offer.
+
+Whatever you're going through right now, I hope you always find the strength to keep moving forward. Don't be too hard on yourself, take a rest whenever you need it, and remember to appreciate even the smallest moments of happiness.
+
+Always take care of yourself, stay safe, and don't forget to smile! I hope life treats you kindly and brings you countless reasons to be happy.
+
+Sending you lots of love, positive energy, and virtual hugs! Mwuah! 😚💗
+Have a wonderful day! ^_^
+(try spamming the continue button)`;
+            message.classList.add("highlight");
+            message.style.opacity = "1";
+            
+        }
+        
+        function createHeart() {
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+        heart.remove();
+        }, 3000);
+        }
+        
+        
+    </script>
+</body>
+
+  </html>
